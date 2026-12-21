@@ -32,7 +32,7 @@ data class CapacitorUiState(
     ),
     // Calculator state
     val calcType: CapacitorCalcType = CapacitorCalcType.RC_FC,
-    val listValuesInput: String = "100, 100, 47",
+    val listValuesInput: String = "100; 100; 47",
     val listUnit: CapacitanceUnit = CapacitanceUnit.NF,
     val rInput: String = "10",
     val rUnit: ResistanceUnit = ResistanceUnit.KILO_OHM,
