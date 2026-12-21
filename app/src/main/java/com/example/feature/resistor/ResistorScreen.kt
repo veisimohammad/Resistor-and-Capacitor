@@ -152,7 +152,7 @@ private fun ResistorDecoderContent(
                     textStyle = EngineeringMonoMedium,
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Characters,
+                        capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false,
                         imeAction = ImeAction.Done
                     ),
