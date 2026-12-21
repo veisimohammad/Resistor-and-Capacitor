@@ -33,7 +33,7 @@ data class ResistorUiState(
     val encodeResult: ResistorEncodeResult? = SmdResistorEncoder.encode(4700.0),
     // Calculator state
     val calcType: ResistorCalcType = ResistorCalcType.OHMS_LAW,
-    val listValuesInput: String = "10, 10, 4.7",
+    val listValuesInput: String = "10; 10; 4.7",
     val listUnit: ResistanceUnit = ResistanceUnit.KILO_OHM,
     val ohmVoltage: String = "5",
     val ohmCurrentMa: String = "",
