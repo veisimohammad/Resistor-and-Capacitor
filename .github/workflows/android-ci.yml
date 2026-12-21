@@ -30,12 +30,12 @@ jobs:
 
       - name: Create temporary CI release signing key
         run: |
-          keytool -genkeypair -v \\
-            -keystore "${RUNNER_TEMP}/ci-upload-key.jks" \\
-            -storepass ci-test-password \\
-            -keypass ci-test-password \\
-            -alias upload \\
-            -keyalg RSA -keysize 2048 -validity 3650 \\
+          keytool -genkeypair -v \
+            -keystore "${RUNNER_TEMP}/ci-upload-key.jks" \
+            -storepass ci-test-password \
+            -keypass ci-test-password \
+            -alias upload \
+            -keyalg RSA -keysize 2048 -validity 3650 \
             -dname "CN=SMD Toolkit CI, OU=Build, O=CI, L=NA, ST=NA, C=US"
 
       - name: Build Debug and Release APKs
