@@ -4,6 +4,7 @@ import com.example.domain.capacitor.SmdCapacitorDecoder
 import com.example.domain.model.CapacitanceUnit
 import com.example.domain.model.CapacitorCodeConvention
 import com.example.domain.model.CapacitorDecodeResult
+import com.example.domain.model.DecodeConfidence
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -39,6 +40,16 @@ class SmdCapacitorDecoderTest {
 
         assertEquals("10 pF", expectPf("100", 10.0).data.formattedPf)
         assertEquals("100 pF", expectPf("101", 100.0).data.formattedPf)
+    }
+
+    @Test
+    fun uncommon_exponents_eight_and_nine_use_fractional_multipliers() {
+        val exp8 = expectPf("228", 0.22)
+        assertEquals(DecodeConfidence.AMBIGUOUS, exp8.data.confidence)
+
+        val exp9 = expectPf("229", 2.2)
+        assertEquals(DecodeConfidence.AMBIGUOUS, exp9.data.confidence)
+        assertEquals("2.2 pF", exp9.data.formattedPf)
     }
 
     @Test
