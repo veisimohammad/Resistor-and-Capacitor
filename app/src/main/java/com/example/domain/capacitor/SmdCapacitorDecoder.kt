@@ -183,7 +183,7 @@ object SmdCapacitorDecoder {
             else -> 10.0.pow(exp)
         }
         val pf = sig * mult
-        val multStr = EngineeringFormatter.formatCleanNumber(mult, 0)
+        val multStr = EngineeringFormatter.formatCleanNumber(mult, 4)
 
         return CapacitorDecodeResult.Success(
             buildSuccess(
