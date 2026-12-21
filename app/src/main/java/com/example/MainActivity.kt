@@ -81,7 +81,8 @@ enum class TopDestination(
     HOME(R.string.nav_home, Icons.Filled.Home, Icons.Outlined.Home),
     RESISTOR(R.string.nav_resistor, Icons.Filled.Memory, Icons.Outlined.Memory),
     CAPACITOR(R.string.nav_capacitor, Icons.Filled.GraphicEq, Icons.Outlined.GraphicEq),
-    LEARN(R.string.nav_learn, Icons.Filled.MenuBook, Icons.Outlined.MenuBook)
+    LEARN(R.string.nav_learn, Icons.Filled.MenuBook, Icons.Outlined.MenuBook),
+    ABOUT(R.string.settings_about_me, Icons.Outlined.Info, Icons.Outlined.Info)
 }
 
 class MainActivity : ComponentActivity() {
