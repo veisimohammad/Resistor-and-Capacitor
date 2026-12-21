@@ -52,7 +52,7 @@ class MainViewModel(
             preferencesRepository.recordLookup(
                 RecentLookup(
                     isResistor = isResistor,
-                    code = code.trim().uppercase(),
+                    code = code.trim(),
                     formattedValue = formattedValue
                 )
             )
