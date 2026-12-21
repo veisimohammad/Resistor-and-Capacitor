@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +58,7 @@ import com.example.domain.model.AppLanguage
 import com.example.domain.model.ColorPalettePreset
 import com.example.domain.model.RecentLookup
 import com.example.domain.model.ThemeMode
+import com.example.feature.about.AboutScreen
 import com.example.feature.capacitor.CapacitorCalcType
 import com.example.feature.capacitor.CapacitorScreen
 import com.example.feature.capacitor.CapacitorViewModel
@@ -151,6 +153,7 @@ fun SmdToolkitApp(
                                             TopDestination.RESISTOR -> R.string.module_resistor_title
                                             TopDestination.CAPACITOR -> R.string.module_capacitor_title
                                             TopDestination.LEARN -> R.string.learn_banner_title
+                                            TopDestination.ABOUT -> R.string.about_screen_title
                                         }
                                     ),
                                     style = MaterialTheme.typography.titleLarge,
@@ -165,6 +168,15 @@ fun SmdToolkitApp(
                                     Text(
                                         text = stringResource(R.string.action_toggle_lang),
                                         fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                IconButton(
+                                    onClick = { currentDestination = if (currentDestination == TopDestination.ABOUT) TopDestination.HOME else TopDestination.ABOUT },
+                                    modifier = Modifier.testTag("about_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Info,
+                                        contentDescription = stringResource(R.string.settings_about_me)
                                     )
                                 }
                                 IconButton(
@@ -186,7 +198,7 @@ fun SmdToolkitApp(
                     bottomBar = {
                         if (!useNavRail) {
                             NavigationBar {
-                                TopDestination.entries.forEach { dest ->
+                                TopDestination.entries.filter { it != TopDestination.ABOUT }.forEach { dest ->
                                     val selected = currentDestination == dest
                                     NavigationBarItem(
                                         selected = selected,
@@ -212,7 +224,7 @@ fun SmdToolkitApp(
                     ) {
                         if (useNavRail) {
                             NavigationRail {
-                                TopDestination.entries.forEach { dest ->
+                                TopDestination.entries.filter { it != TopDestination.ABOUT }.forEach { dest ->
                                     val selected = currentDestination == dest
                                     NavigationRailItem(
                                         selected = selected,
@@ -291,6 +303,9 @@ fun SmdToolkitApp(
                                             }
                                         }
                                     )
+                                    TopDestination.ABOUT -> AboutScreen(
+                                        onBack = { currentDestination = TopDestination.HOME }
+                                    )
                                 }
                             }
                         }
@@ -304,6 +319,10 @@ fun SmdToolkitApp(
                         onSelectTheme = onSelectTheme,
                         onSelectPalette = onSelectPalette,
                         onClearHistory = onClearHistory,
+                        onOpenAbout = {
+                            showSettings = false
+                            currentDestination = TopDestination.ABOUT
+                        },
                         onDismiss = { showSettings = false }
                     )
                 }

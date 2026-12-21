@@ -139,4 +139,32 @@
     <string name="settings_about">About &amp; Standards</string>
     <string name="settings_about_body">Version 1.0.0 • 100% offline. Reference standards: IEC 60062, IEC 60063 (E6–E192), and EIA-96 (1%). Unknown voltage, tolerance, and dielectric values are never guessed.</string>
     <string name="settings_clear_history">Clear Recent Lookups</string>
+
+    <!-- About -->
+    <string name="settings_about_me">About me</string>
+    <string name="about_screen_title">About me</string>
+    <string name="about_name">Engineer Mohammad Veisi</string>
+    <string name="about_role">Designer and developer</string>
+    <string name="about_degree_1">M.Sc. in Electronics</string>
+    <string name="about_degree_2">B.Sc. in Software Engineering</string>
+    <string name="about_footer">Designed and developed by Engineer Mohammad Veisi</string>
+    <string name="about_version">SMD Toolkit • 100% offline</string>
+    <string name="about_section_app">About the application</string>
+    <string name="about_app_intro">SMD Toolkit is an offline engineering reference and calculation tool for identifying surface-mount resistors and capacitors, checking component markings, and performing common electronic calculations.</string>
+    <string name="about_description">The application brings together practical decoding tools, engineering calculators, reference tables, and component information in one place. It is designed for students, electronics learners, technicians, repair professionals, and hobbyists.</string>
+    <string name="about_section_features">Application features</string>
+    <string name="about_feat_resistor_title">SMD resistor decoder</string>
+    <string name="about_feat_resistor_desc">Decode 3-digit, 4-digit, EIA-96, R-notation, and zero-ohm markings, with value conversion and E-series references.</string>
+    <string name="about_feat_capacitor_title">SMD capacitor decoder</string>
+    <string name="about_feat_capacitor_desc">Interpret common 3-digit and R-decimal capacitance codes, enter unmarked values manually, and review dielectric information.</string>
+    <string name="about_feat_calc_title">Engineering calculators</string>
+    <string name="about_feat_calc_desc">Calculate resistor and capacitor networks, Ohm’s law, voltage dividers, RC time constants, cutoff frequency, reactance, and energy.</string>
+    <string name="about_feat_reference_title">Reference tables and learning</string>
+    <string name="about_feat_reference_desc">Use E-series tables, component specifications, dielectric references, and step-by-step learning material.</string>
+    <string name="about_section_standard">Standards and reliability</string>
+    <string name="about_standard_body">Reference data is based on IEC 60062, IEC 60063, and EIA-96 where applicable. The application distinguishes standard interpretations from ambiguous or manufacturer-specific markings.</string>
+    <string name="about_standard_tip">Important: voltage rating, tolerance, and dielectric values are not inferred when the marking does not provide enough information. For unmarked capacitors, verify the value with an LCR meter or the component documentation.</string>
+    <string name="about_section_audience">Who is it for?</string>
+    <string name="about_audience_body">Electronics students, engineering learners, repair technicians, designers, makers, and anyone who works with SMD components.</string>
+
 </resources>

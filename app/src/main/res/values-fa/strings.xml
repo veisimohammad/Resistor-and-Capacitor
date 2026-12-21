@@ -139,4 +139,32 @@
     <string name="settings_about">درباره و استانداردها</string>
     <string name="settings_about_body">نسخه 1.0.0 • کاملاً آفلاین. استانداردهای مرجع: IEC 60062، IEC 60063 (سری‌های E6 تا E192) و EIA-96 (۱٪). مقادیر نامشخص ولتاژ، تلرانس و دی‌الکتریک هرگز حدس زده نمی‌شوند.</string>
     <string name="settings_clear_history">پاک کردن تاریخچه اخیر</string>
+
+    <!-- درباره من -->
+    <string name="settings_about_me">درباره من</string>
+    <string name="about_screen_title">درباره من</string>
+    <string name="about_name">مهندس محمد ویسی</string>
+    <string name="about_role">طراح و توسعه‌دهنده برنامه</string>
+    <string name="about_degree_1">کارشناس ارشد الکترونیک</string>
+    <string name="about_degree_2">کارشناسی مهندسی نرم‌افزار</string>
+    <string name="about_footer">طراحی و توسعه: مهندس محمد ویسی</string>
+    <string name="about_version">ابزار SMD • کاملاً آفلاین</string>
+    <string name="about_section_app">درباره برنامه</string>
+    <string name="about_app_intro">ابزار SMD یک مجموعه آفلاین از ابزارهای مهندسی و محاسباتی برای شناسایی مقاومت‌ها و خازن‌های نصب سطحی، بررسی کد قطعات و انجام محاسبات رایج الکترونیک است.</string>
+    <string name="about_description">این برنامه ابزارهای رمزگشایی کد قطعات، ماشین‌حساب‌های مهندسی، جداول مرجع و اطلاعات قطعات را در یک محیط یکپارچه ارائه می‌کند. مخاطبان آن دانشجویان، هنرجویان الکترونیک، تعمیرکاران، مهندسان و علاقه‌مندان هستند.</string>
+    <string name="about_section_features">امکانات برنامه</string>
+    <string name="about_feat_resistor_title">رمزگشایی مقاومت SMD</string>
+    <string name="about_feat_resistor_desc">رمزگشایی کدهای ۳ رقمی، ۴ رقمی، EIA-96، علامت R و صفر اهم، همراه با تبدیل مقدار و جداول سری E.</string>
+    <string name="about_feat_capacitor_title">رمزگشایی خازن SMD</string>
+    <string name="about_feat_capacitor_desc">تفسیر کدهای رایج سه‌رقمی و اعشاری R، ورود دستی مقدار خازن‌های بدون مارکینگ و مشاهده اطلاعات دی‌الکتریک‌ها.</string>
+    <string name="about_feat_calc_title">ماشین‌حساب‌های مهندسی</string>
+    <string name="about_feat_calc_desc">محاسبه مدارهای مقاومتی و خازنی، قانون اهم، مقسم ولتاژ، ثابت زمانی RC، فرکانس قطع، راکتانس و انرژی.</string>
+    <string name="about_feat_reference_title">جداول مرجع و آموزش</string>
+    <string name="about_feat_reference_desc">استفاده از جداول سری E، مشخصات قطعات، مرجع دی‌الکتریک‌ها و محتوای آموزشی گام‌به‌گام.</string>
+    <string name="about_section_standard">استانداردها و دقت اطلاعات</string>
+    <string name="about_standard_body">داده‌های مرجع در موارد مرتبط بر پایه استانداردهای IEC 60062، IEC 60063 و EIA-96 هستند. برنامه تفسیرهای استاندارد را از کدهای مبهم یا مختص سازنده تفکیک می‌کند.</string>
+    <string name="about_standard_tip">نکته مهم: اگر اطلاعات روی قطعه برای تعیین ولتاژ نامی، تلرانس یا نوع دی‌الکتریک کافی نباشد، این مقادیر حدس زده نمی‌شوند. ظرفیت خازن‌های بدون مارکینگ را با LCRمتر یا مستندات قطعه بررسی کنید.</string>
+    <string name="about_section_audience">این برنامه برای چه کسانی است؟</string>
+    <string name="about_audience_body">دانشجویان الکترونیک، هنرجویان، تعمیرکاران، مهندسان، طراحان، سازندگان و همه افرادی که با قطعات SMD کار می‌کنند.</string>
+
 </resources>

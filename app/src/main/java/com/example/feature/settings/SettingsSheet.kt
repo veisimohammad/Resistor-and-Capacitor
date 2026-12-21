@@ -47,6 +47,7 @@ fun SettingsSheet(
     onSelectTheme: (ThemeMode) -> Unit,
     onSelectPalette: (ColorPalettePreset) -> Unit,
     onClearHistory: () -> Unit,
+    onOpenAbout: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -166,6 +167,18 @@ fun SettingsSheet(
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            OutlinedButton(
+                onClick = onOpenAbout,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 8.dp)
+                )
+                Text(stringResource(R.string.settings_about_me))
+            }
 
             OutlinedButton(
                 onClick = onClearHistory,
