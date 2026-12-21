@@ -110,7 +110,7 @@
     <string name="calc_cap_energy">Energy</string>
     <string name="calc_cap_convert">Converter</string>
     <string name="calc_cap_design">RC Design</string>
-    <string name="input_values_comma">Values separated by comma (e.g. 10, 4.7, 2.2)</string>
+    <string name="input_values_comma">Values separated by semicolon (e.g. 10; 4.7; 2.2)</string>
     <string name="input_voltage">Voltage V (V)</string>
     <string name="input_current">Current I (mA)</string>
     <string name="input_resistance">Resistance R (Ω)</string>
