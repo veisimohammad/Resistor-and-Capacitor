@@ -2,6 +2,7 @@ package com.example
 
 import com.example.domain.calculator.CapacitorCalculators
 import com.example.domain.calculator.ResistorCalculators
+import com.example.domain.format.EngineeringFormatter
 import com.example.domain.model.CalculationState
 import com.example.domain.model.CapacitanceUnit
 import com.example.domain.model.ESeries
@@ -13,6 +14,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class EngineeringCalculatorsTest {
+
+    @Test
+    fun number_list_parser_keeps_decimal_commas_and_rejects_invalid_tokens() {
+        assertEquals(listOf(4.7), EngineeringFormatter.parseNumberList("4,7"))
+        assertEquals(listOf(4.7, 10.5), EngineeringFormatter.parseNumberList("4,7; 10,5"))
+        assertEquals(listOf(4.7, 10.0), EngineeringFormatter.parseNumberList("۴٫۷ ۱۰"))
+        assertTrue(EngineeringFormatter.parseNumberList("10; invalid; 5").isEmpty())
+    }
 
     @Test
     fun resistor_series_and_parallel() {
