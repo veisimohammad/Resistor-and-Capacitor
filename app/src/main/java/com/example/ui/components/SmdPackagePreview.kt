@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.ui.theme.EngineeringMonoCapacitorCompact
 import com.example.ui.theme.EngineeringMonoCapacitorLarge
 import com.example.ui.theme.EngineeringMonoChipCompact
@@ -42,6 +43,11 @@ import com.example.ui.theme.SmdSilkscreenWhite
 import com.example.ui.theme.SmdSolderPad
 import com.example.ui.theme.SmdSolderPadShadow
 
+/**
+ * Top-view illustration of a common rectangular chip resistor.
+ * The ceramic/resistive body is dark and the two end terminations wrap
+ * around its short ends, as on a real SMD chip resistor.
+ */
 @Composable
 fun SmdResistorPreview(
     marking: String,
@@ -49,8 +55,6 @@ fun SmdResistorPreview(
     modifier: Modifier = Modifier
 ) {
     val displayCode = marking.trim().uppercase().ifEmpty { "—" }
-    val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-    val traceColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -75,65 +79,89 @@ fun SmdResistorPreview(
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
-                    val centerY = h / 2f
-
-                    // Subtle PCB alignment grid lines
-                    val step = 18.dp.toPx()
-                    var x = step
-                    while (x < w) {
-                        drawLine(gridColor, Offset(x, 0f), Offset(x, h), strokeWidth = 1f)
-                        x += step
-                    }
-
-                    // Copper trace leads
-                    drawLine(
-                        color = traceColor,
-                        start = Offset(0f, centerY),
-                        end = Offset(w, centerY),
-                        strokeWidth = 6.dp.toPx()
-                    )
-
-                    val bodyW = w * 0.68f
-                    val bodyH = h * 0.72f
+                    val bodyW = w * 0.66f
+                    val bodyH = h * 0.48f
                     val bodyX = (w - bodyW) / 2f
-                    val bodyY = (h - bodyH) / 2f
-                    val padW = bodyW * 0.16f
-                    val radius = CornerRadius(8.dp.toPx(), 8.dp.toPx())
+                    val bodyY = (h - bodyH) / 2f - 2.dp.toPx()
+                    val capW = bodyW * 0.19f
+                    val corner = CornerRadius(5.dp.toPx(), 5.dp.toPx())
+                    val lowerOffset = 4.dp.toPx()
 
-                    // Shadow under chip
+                    // Contact shadow and the very small visible lower edge.
                     drawRoundRect(
-                        color = Color.Black.copy(alpha = 0.18f),
-                        topLeft = Offset(bodyX + 2.dp.toPx(), bodyY + 5.dp.toPx()),
+                        color = Color.Black.copy(alpha = 0.24f),
+                        topLeft = Offset(bodyX + 2.dp.toPx(), bodyY + lowerOffset + 3.dp.toPx()),
                         size = Size(bodyW, bodyH),
-                        cornerRadius = radius
-                    )
-
-                    // Left & right metallic solder pads
-                    val padBrush = Brush.verticalGradient(
-                        listOf(SmdSolderPad, SmdSolderPadShadow, SmdSolderPad)
+                        cornerRadius = corner
                     )
                     drawRoundRect(
-                        brush = padBrush,
-                        topLeft = Offset(bodyX, bodyY),
-                        size = Size(padW + 8.dp.toPx(), bodyH),
-                        cornerRadius = radius
-                    )
-                    drawRoundRect(
-                        brush = padBrush,
-                        topLeft = Offset(bodyX + bodyW - padW - 8.dp.toPx(), bodyY),
-                        size = Size(padW + 8.dp.toPx(), bodyH),
-                        cornerRadius = radius
+                        color = Color(0xFF111519),
+                        topLeft = Offset(bodyX + 1.dp.toPx(), bodyY + lowerOffset),
+                        size = Size(bodyW - 2.dp.toPx(), bodyH - 1.dp.toPx()),
+                        cornerRadius = corner
                     )
 
-                    // Matte black epoxy resistor body
+                    // Dark resistive/ceramic substrate with a restrained satin finish.
                     val bodyBrush = Brush.verticalGradient(
-                        listOf(SmdResistorBodyHighlight, SmdResistorBody, SmdResistorBody)
+                        colors = listOf(
+                            SmdResistorBodyHighlight.copy(alpha = 0.96f),
+                            SmdResistorBody,
+                            Color(0xFF171B1F)
+                        ),
+                        startY = bodyY,
+                        endY = bodyY + bodyH
                     )
                     drawRoundRect(
                         brush = bodyBrush,
-                        topLeft = Offset(bodyX + padW, bodyY),
-                        size = Size(bodyW - 2 * padW, bodyH),
+                        topLeft = Offset(bodyX + capW * 0.55f, bodyY),
+                        size = Size(bodyW - capW * 1.1f, bodyH),
                         cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
+                    )
+
+                    // Nickel/tin end terminations, with a brushed-metal highlight.
+                    val metalBrush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFF2F4F6),
+                            SmdSolderPad,
+                            SmdSolderPadShadow,
+                            Color(0xFF7D8994),
+                            Color(0xFFD5DCE2)
+                        ),
+                        startY = bodyY,
+                        endY = bodyY + bodyH
+                    )
+                    drawRoundRect(
+                        brush = metalBrush,
+                        topLeft = Offset(bodyX, bodyY),
+                        size = Size(capW, bodyH),
+                        cornerRadius = corner
+                    )
+                    drawRoundRect(
+                        brush = metalBrush,
+                        topLeft = Offset(bodyX + bodyW - capW, bodyY),
+                        size = Size(capW, bodyH),
+                        cornerRadius = corner
+                    )
+
+                    // Fine separation lines between the metal caps and the body.
+                    val seam = Color(0xFF59636C).copy(alpha = 0.72f)
+                    drawLine(
+                        seam,
+                        Offset(bodyX + capW, bodyY + 4.dp.toPx()),
+                        Offset(bodyX + capW, bodyY + bodyH - 4.dp.toPx()),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                    drawLine(
+                        seam,
+                        Offset(bodyX + bodyW - capW, bodyY + 4.dp.toPx()),
+                        Offset(bodyX + bodyW - capW, bodyY + bodyH - 4.dp.toPx()),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                    drawLine(
+                        Color.White.copy(alpha = 0.12f),
+                        Offset(bodyX + capW + 3.dp.toPx(), bodyY + 3.dp.toPx()),
+                        Offset(bodyX + bodyW - capW - 3.dp.toPx(), bodyY + 3.dp.toPx()),
+                        strokeWidth = 1.dp.toPx()
                     )
                 }
 
@@ -166,6 +194,12 @@ fun SmdResistorPreview(
     }
 }
 
+/**
+ * Top-view illustration of a standard unmarked MLCC (multilayer ceramic chip
+ * capacitor). Most ordinary SMD MLCCs have a beige/tan ceramic body and
+ * silver end terminations; they do not carry a printed value code.
+ */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun SmdCapacitorPreview(
     marking: String,
@@ -173,14 +207,6 @@ fun SmdCapacitorPreview(
     isUnmarked: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-    val traceColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.25f)
-    val displayLabel = when {
-        isUnmarked -> ""
-        marking.isBlank() -> ""
-        else -> marking.trim().uppercase()
-    }
-
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -204,84 +230,89 @@ fun SmdCapacitorPreview(
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
-                    val centerY = h / 2f
-
-                    val step = 18.dp.toPx()
-                    var x = step
-                    while (x < w) {
-                        drawLine(gridColor, Offset(x, 0f), Offset(x, h), strokeWidth = 1f)
-                        x += step
-                    }
-
-                    drawLine(
-                        color = traceColor,
-                        start = Offset(0f, centerY),
-                        end = Offset(w, centerY),
-                        strokeWidth = 6.dp.toPx()
-                    )
-
-                    val bodyW = w * 0.64f
-                    val bodyH = h * 0.66f
+                    val bodyW = w * 0.62f
+                    val bodyH = h * 0.44f
                     val bodyX = (w - bodyW) / 2f
-                    val bodyY = (h - bodyH) / 2f
-                    val padW = bodyW * 0.17f
-                    val radius = CornerRadius(10.dp.toPx(), 10.dp.toPx())
+                    val bodyY = (h - bodyH) / 2f - 2.dp.toPx()
+                    val capW = bodyW * 0.18f
+                    val corner = CornerRadius(5.dp.toPx(), 5.dp.toPx())
 
+                    // Soft contact shadow and the dark lower ceramic edge.
                     drawRoundRect(
-                        color = Color.Black.copy(alpha = 0.18f),
-                        topLeft = Offset(bodyX + 2.dp.toPx(), bodyY + 5.dp.toPx()),
+                        color = Color.Black.copy(alpha = 0.22f),
+                        topLeft = Offset(bodyX + 2.dp.toPx(), bodyY + 6.dp.toPx()),
                         size = Size(bodyW, bodyH),
-                        cornerRadius = radius
+                        cornerRadius = corner
+                    )
+                    drawRoundRect(
+                        color = Color(0xFF76583F),
+                        topLeft = Offset(bodyX + 1.dp.toPx(), bodyY + 4.dp.toPx()),
+                        size = Size(bodyW - 2.dp.toPx(), bodyH - 1.dp.toPx()),
+                        cornerRadius = corner
                     )
 
-                    // End metallization caps
-                    val padBrush = Brush.verticalGradient(
-                        listOf(SmdSolderPad, SmdSolderPadShadow, SmdSolderPad)
+                    // Dense ceramic body: warm beige/brown, not glossy plastic.
+                    val ceramicBrush = Brush.verticalGradient(
+                        colors = listOf(
+                            SmdCapacitorBodyLight,
+                            SmdCapacitorBody,
+                            SmdCapacitorBodyDark
+                        ),
+                        startY = bodyY,
+                        endY = bodyY + bodyH
                     )
                     drawRoundRect(
-                        brush = padBrush,
-                        topLeft = Offset(bodyX, bodyY),
-                        size = Size(padW + 10.dp.toPx(), bodyH),
-                        cornerRadius = radius
-                    )
-                    drawRoundRect(
-                        brush = padBrush,
-                        topLeft = Offset(bodyX + bodyW - padW - 10.dp.toPx(), bodyY),
-                        size = Size(padW + 10.dp.toPx(), bodyH),
-                        cornerRadius = radius
-                    )
-
-                    // Warm ceramic MLCC body
-                    val capBrush = Brush.verticalGradient(
-                        listOf(SmdCapacitorBodyLight, SmdCapacitorBody, SmdCapacitorBodyDark)
-                    )
-                    drawRoundRect(
-                        brush = capBrush,
-                        topLeft = Offset(bodyX + padW, bodyY),
-                        size = Size(bodyW - 2 * padW, bodyH),
+                        brush = ceramicBrush,
+                        topLeft = Offset(bodyX + capW * 0.55f, bodyY),
+                        size = Size(bodyW - capW * 1.1f, bodyH),
                         cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
                     )
 
-                    // Ceramic glossy highlight strip
-                    drawRoundRect(
-                        color = Color.White.copy(alpha = 0.2f),
-                        topLeft = Offset(bodyX + padW + 6.dp.toPx(), bodyY + 7.dp.toPx()),
-                        size = Size(bodyW - 2 * padW - 12.dp.toPx(), bodyH * 0.2f),
-                        cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                    // Silver end metallization wrapping around both short ends.
+                    val metalBrush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFF2F4F6),
+                            SmdSolderPad,
+                            SmdSolderPadShadow,
+                            Color(0xFF7D8994),
+                            Color(0xFFD5DCE2)
+                        ),
+                        startY = bodyY,
+                        endY = bodyY + bodyH
                     )
-                }
+                    drawRoundRect(
+                        brush = metalBrush,
+                        topLeft = Offset(bodyX, bodyY),
+                        size = Size(capW, bodyH),
+                        cornerRadius = corner
+                    )
+                    drawRoundRect(
+                        brush = metalBrush,
+                        topLeft = Offset(bodyX + bodyW - capW, bodyY),
+                        size = Size(capW, bodyH),
+                        cornerRadius = corner
+                    )
 
-                if (displayLabel.isNotEmpty()) {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Text(
-                            text = displayLabel,
-                            color = SmdSilkscreenWhite,
-                            style = if (displayLabel.length <= 4) EngineeringMonoCapacitorLarge else EngineeringMonoCapacitorCompact,
-                            letterSpacing = if (displayLabel.length <= 4) 3.sp else 1.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                    // Very subtle ceramic surface sheen and termination seams.
+                    drawRoundRect(
+                        color = Color.White.copy(alpha = 0.13f),
+                        topLeft = Offset(bodyX + capW + 4.dp.toPx(), bodyY + 3.dp.toPx()),
+                        size = Size(bodyW - 2 * capW - 8.dp.toPx(), bodyH * 0.16f),
+                        cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
+                    )
+                    val seam = Color(0xFF77614E).copy(alpha = 0.7f)
+                    drawLine(
+                        seam,
+                        Offset(bodyX + capW, bodyY + 4.dp.toPx()),
+                        Offset(bodyX + capW, bodyY + bodyH - 4.dp.toPx()),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                    drawLine(
+                        seam,
+                        Offset(bodyX + bodyW - capW, bodyY + 4.dp.toPx()),
+                        Offset(bodyX + bodyW - capW, bodyY + bodyH - 4.dp.toPx()),
+                        strokeWidth = 1.dp.toPx()
+                    )
                 }
             }
 
