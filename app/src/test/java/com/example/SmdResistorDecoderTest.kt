@@ -89,6 +89,15 @@ class SmdResistorDecoderTest {
     }
 
     @Test
+    fun lowercase_m_is_milli_ohm_and_uppercase_m_is_mega_ohm() {
+        val milli = expectOhms("4m7", 0.0047, ResistorCodeFormat.EXTENDED_KM)
+        assertEquals("4.7 mΩ", milli.data.formattedValue)
+
+        val mega = expectOhms("4M7", 4_700_000.0, ResistorCodeFormat.EXTENDED_KM)
+        assertEquals("4.7 MΩ", mega.data.formattedValue)
+    }
+
+    @Test
     fun extended_km_flagged_as_manufacturer_specific() {
         val km = expectOhms("1K5", 1_500.0, ResistorCodeFormat.EXTENDED_KM)
         assertEquals(DecodeConfidence.MANUFACTURER_SPECIFIC, km.data.confidence)
