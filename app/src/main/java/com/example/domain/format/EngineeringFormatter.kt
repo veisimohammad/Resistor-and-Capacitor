@@ -184,7 +184,7 @@ object EngineeringFormatter {
 
     /** Parse user numeric input accepting Persian/Arabic-Indic digits and decimal comma. */
     fun parseDoubleInput(raw: String): Double? {
-        val normalized = normalizeDigits(raw.trim()).replace(',', '.')
+        val normalized = normalizeDigits(raw.trim()).replace('\u066B', '.').replace(',', '.')
         if (normalized.isEmpty()) return null
         return normalized.toDoubleOrNull()
     }
@@ -201,12 +201,24 @@ object EngineeringFormatter {
         return sb.toString()
     }
 
+    /**
+     * Parses a list using semicolon or whitespace as item separators.
+     * A comma is a decimal separator, never a list separator (e.g. 4,7 = 4.7).
+     * Any malformed token invalidates the entire list instead of being silently dropped.
+     */
     fun parseNumberList(raw: String): List<Double> {
-        val normalized = normalizeDigits(raw)
-        return normalized
-            .split(',', ';', ' ', '\n', '\t')
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-            .mapNotNull { it.toDoubleOrNull() }
+        val normalized = normalizeDigits(raw).replace('\u066B', '.')
+        val tokens = normalized.trim()
+            .split(Regex("[;\\s]+"))
+            .filter { it.isNotBlank() }
+        if (tokens.isEmpty()) return emptyList()
+
+        val values = tokens.map { token ->
+            if (token.count { it == ',' } > 1) return emptyList()
+            token.replace(',', '.').toDoubleOrNull()
+                ?.takeIf { it.isFinite() }
+                ?: return emptyList()
+        }
+        return values
     }
 }
