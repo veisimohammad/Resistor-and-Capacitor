@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Clear
@@ -38,7 +39,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.LayoutDirection
@@ -138,11 +139,6 @@ private fun ResistorDecoderContent(
         ResistorDecodeResult.Empty -> stringResource(R.string.empty_decoder_hint)
     }
 
-    LaunchedEffect(state.decodeResult) {
-        val success = state.decodeResult as? ResistorDecodeResult.Success ?: return@LaunchedEffect
-        onRecordRecent(success.data.inputCode, success.data.formattedValue)
-    }
-
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SmdResistorPreview(marking = state.codeInput, subtitle = previewSub)
 
@@ -157,7 +153,15 @@ private fun ResistorDecoderContent(
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Characters,
-                        autoCorrectEnabled = false
+                        autoCorrectEnabled = false,
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(
+                        onDone = {
+                            (state.decodeResult as? ResistorDecodeResult.Success)?.let { success ->
+                                onRecordRecent(success.data.inputCode, success.data.formattedValue)
+                            }
+                        }
                     ),
                     trailingIcon = {
                         if (state.codeInput.isNotEmpty()) {
