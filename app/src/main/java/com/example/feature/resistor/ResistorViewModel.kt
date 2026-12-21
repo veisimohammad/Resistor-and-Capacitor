@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import com.example.domain.calculator.ResistorCalculators
 import com.example.domain.format.EngineeringFormatter
 import com.example.domain.model.CalculationState
+import com.example.domain.model.BilingualText
 import com.example.domain.model.ESeries
 import com.example.domain.model.NearestStandardMatch
 import com.example.domain.model.ResistanceUnit
@@ -194,16 +195,24 @@ class ResistorViewModel : ViewModel() {
         _uiState.update { state ->
             val result = when (state.calcType) {
                 ResistorCalcType.SERIES -> {
-                    ResistorCalculators.seriesResistance(
-                        EngineeringFormatter.parseNumberList(state.listValuesInput),
-                        state.listUnit
-                    )
+                    val values = EngineeringFormatter.parseNumberList(state.listValuesInput)
+                    when {
+                        state.listValuesInput.isBlank() -> CalculationState.Idle
+                        values.isEmpty() -> CalculationState.Error(
+                            BilingualText("Invalid list: use semicolons between values and a dot or comma for decimals.", "فهرست نامعتبر است: مقادیر را با نقطه‌ویرگول جدا کنید و برای اعشار از نقطه یا ویرگول استفاده کنید.")
+                        )
+                        else -> ResistorCalculators.seriesResistance(values, state.listUnit)
+                    }
                 }
                 ResistorCalcType.PARALLEL -> {
-                    ResistorCalculators.parallelResistance(
-                        EngineeringFormatter.parseNumberList(state.listValuesInput),
-                        state.listUnit
-                    )
+                    val values = EngineeringFormatter.parseNumberList(state.listValuesInput)
+                    when {
+                        state.listValuesInput.isBlank() -> CalculationState.Idle
+                        values.isEmpty() -> CalculationState.Error(
+                            BilingualText("Invalid list: use semicolons between values and a dot or comma for decimals.", "فهرست نامعتبر است: مقادیر را با نقطه‌ویرگول جدا کنید و برای اعشار از نقطه یا ویرگول استفاده کنید.")
+                        )
+                        else -> ResistorCalculators.parallelResistance(values, state.listUnit)
+                    }
                 }
                 ResistorCalcType.OHMS_LAW -> {
                     val v = EngineeringFormatter.parseDoubleInput(state.ohmVoltage)
