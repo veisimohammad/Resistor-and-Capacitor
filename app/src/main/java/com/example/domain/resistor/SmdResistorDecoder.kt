@@ -32,12 +32,19 @@ object SmdResistorDecoder {
         rawInput: String,
         forcedFormat: ResistorCodeFormat = ResistorCodeFormat.AUTO
     ): ResistorDecodeResult {
-        val cleaned = EngineeringFormatter.normalizeDigits(rawInput)
+        val casePreserved = EngineeringFormatter.normalizeDigits(rawInput)
             .trim()
             .replace(" ", "")
-            .uppercase()
+        if (casePreserved.isEmpty()) return ResistorDecodeResult.Empty
 
-        if (cleaned.isEmpty()) return ResistorDecodeResult.Empty
+        // Lowercase m is the milli-ohm decimal marker; uppercase M remains mega-ohm.
+        if (casePreserved.matches(Regex("^[0-9]+m[0-9]+$")) &&
+            (forcedFormat == ResistorCodeFormat.AUTO || forcedFormat == ResistorCodeFormat.EXTENDED_KM)
+        ) {
+            return decodeMilliOhmNotation(casePreserved)
+        }
+
+        val cleaned = casePreserved.uppercase()
 
         // Check for illegal characters early
         if (!cleaned.all { it.isLetterOrDigit() || it == '.' }) {
@@ -443,6 +450,35 @@ object SmdResistorDecoder {
                 steps = listOf(
                     BilingualText("Replace 'R' with a decimal point: '$code' → $numericStr", "جایگزینی R با ممیز: '$code' ← $numericStr"),
                     BilingualText("Base unit is Ohms (Ω): ${EngineeringFormatter.formatFullOhms(ohms)}", "واحد پایه اهم (Ω) است: ${EngineeringFormatter.formatFullOhms(ohms)}")
+                )
+            )
+        )
+    }
+
+    private fun decodeMilliOhmNotation(code: String): ResistorDecodeResult {
+        val numericStr = code.replace('m', '.')
+        val valueInMilliOhms = numericStr.toDoubleOrNull()
+            ?: return ResistorDecodeResult.Error(
+                inputCode = code,
+                title = BilingualText("Invalid Milli-ohm Notation", "فرمت میلی‌اهم نامعتبر"),
+                message = BilingualText("Could not parse '$code'.", "تحلیل '$code' ممکن نیست.")
+            )
+        val ohms = valueInMilliOhms / 1000.0
+        return ResistorDecodeResult.Success(
+            buildSuccess(
+                code = code,
+                ohms = ohms,
+                format = ResistorCodeFormat.EXTENDED_KM,
+                formatTitle = BilingualText("Milli-ohm Decimal Notation", "مارکینگ اعشاری میلی‌اهم"),
+                method = BilingualText("Lowercase 'm' marks the decimal point in mΩ", "حرف کوچک 'm' ممیز را در واحد mΩ مشخص می‌کند"),
+                confidence = DecodeConfidence.MANUFACTURER_SPECIFIC,
+                toleranceNote = BilingualText(
+                    "Lowercase m is interpreted as milli-ohm; verify the component marking convention.",
+                    "حرف کوچک m به‌عنوان میلی‌اهم تفسیر شده است؛ قرارداد مارکینگ قطعه را بررسی کنید."
+                ),
+                steps = listOf(
+                    BilingualText("Replace lowercase 'm' with a decimal point: $numericStr mΩ", "جایگزینی 'm' کوچک با ممیز: $numericStr mΩ"),
+                    BilingualText("Convert milli-ohms to ohms: ${EngineeringFormatter.formatFullOhms(ohms)}", "تبدیل میلی‌اهم به اهم: ${EngineeringFormatter.formatFullOhms(ohms)}")
                 )
             )
         )
