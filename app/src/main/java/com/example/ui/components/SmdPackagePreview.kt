@@ -26,12 +26,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.ui.theme.JetBrainsMonoFontFamily
+import com.example.ui.theme.EngineeringMonoCapacitorCompact
+import com.example.ui.theme.EngineeringMonoCapacitorLarge
+import com.example.ui.theme.EngineeringMonoChipCompact
+import com.example.ui.theme.EngineeringMonoChipLarge
 import com.example.ui.theme.SmdCapacitorBody
 import com.example.ui.theme.SmdCapacitorBodyDark
 import com.example.ui.theme.SmdCapacitorBodyLight
@@ -145,9 +146,7 @@ fun SmdResistorPreview(
                         Text(
                             text = code,
                             color = SmdSilkscreenWhite,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = if (code.length <= 4) 30.sp else 22.sp,
+                            style = if (code.length <= 4) EngineeringMonoChipLarge else EngineeringMonoChipCompact,
                             letterSpacing = if (code.length <= 4) 4.sp else 1.5.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -277,9 +276,7 @@ fun SmdCapacitorPreview(
                         Text(
                             text = displayLabel,
                             color = SmdSilkscreenWhite,
-                            fontFamily = JetBrainsMonoFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = if (displayLabel.length <= 4) 26.sp else 18.sp,
+                            style = if (displayLabel.length <= 4) EngineeringMonoCapacitorLarge else EngineeringMonoCapacitorCompact,
                             letterSpacing = if (displayLabel.length <= 4) 3.sp else 1.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
