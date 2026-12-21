@@ -132,7 +132,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_palette">Color Scheme</string>
-    <string name="palette_emerald">Electric Blue</string>
+    <string name="palette_emerald">PCB Emerald</string>
     <string name="palette_cobalt">Blueprint Cobalt</string>
     <string name="palette_amber">Bench Amber</string>
     <string name="palette_dynamic">Dynamic (Android 12+)</string>
