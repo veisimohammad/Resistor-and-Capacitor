@@ -1,31 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- SMD resistor: dark ceramic body with metal end caps -->
-    <path android:fillColor="#DCE7EF"
-        android:pathData="M18,28h11v25h-11zM67,28h11v25h-11z" />
-    <path android:fillColor="#26364A"
-        android:pathData="M26,25h45a4,4 0,0 1,4 4v23a4,4 0,0 1,-4 4h-45a4,4 0,0 1,-4 -4v-23a4,4 0,0 1,4 -4z" />
-    <path android:fillColor="#19B6A2"
-        android:pathData="M38,27h6v27h-6z" />
-    <path android:fillColor="#F2B84B"
-        android:pathData="M51,27h6v27h-6z" />
-
-    <!-- SMD ceramic capacitor: warm ceramic body and silver terminations -->
-    <path android:fillColor="#DCE7EF"
-        android:pathData="M32,67h11v22h-11zM75,67h11v22h-11z" />
-    <path android:fillColor="#D6BD91"
-        android:pathData="M40,64h39a4,4 0,0 1,4 4v20a4,4 0,0 1,-4 4h-39a4,4 0,0 1,-4 -4v-20a4,4 0,0 1,4 -4z" />
-    <path android:fillColor="#B99B6B"
-        android:pathData="M53,65h3v26h-3z" />
-    <path android:fillColor="#F1DDB8"
-        android:pathData="M43,66h7v22h-7z" />
-
-    <!-- Small circuit-node accents -->
-    <path android:fillColor="#55D6C2"
-        android:pathData="M14,40a3,3 0,1 0,6 0a3,3 0,1 0,-6 0zM88,78a3,3 0,1 0,6 0a3,3 0,1 0,-6 0z" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- PCB traces -->
+    <path android:strokeColor="#16C7D8" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M4,20h19v10h11 M104,25H91V14H78 M4,83h18V72h10 M104,84H91V96H78"/>
+    <path android:fillColor="#39DCE8" android:pathData="M19,17a3,3 0,1 0,0 6a3,3 0,1 0,0 -6 M88,11a3,3 0,1 0,0 6a3,3 0,1 0,0 -6 M19,80a3,3 0,1 0,0 6a3,3 0,1 0,0 -6 M88,93a3,3 0,1 0,0 6a3,3 0,1 0,0 -6"/>
+    <!-- Axial resistor with metallic leads -->
+    <path android:strokeColor="#DCE7EF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M8,52L100,52"/>
+    <path android:fillColor="#E7C99A" android:pathData="M29,40h50a12,12 0,0 1,12 12a12,12 0,0 1,-12 12h-50a12,12 0,0 1,-12 -12a12,12 0,0 1,12 -12z"/>
+    <path android:fillColor="#A86A36" android:pathData="M34,41h6v22h-6z"/>
+    <path android:fillColor="#252A32" android:pathData="M46,41h6v22h-6z"/>
+    <path android:fillColor="#C83E35" android:pathData="M58,41h6v22h-6z"/>
+    <path android:fillColor="#D8A63C" android:pathData="M70,41h5v22h-5z"/>
+    <!-- SMD resistor -->
+    <path android:fillColor="#DCE7EF" android:pathData="M19,76h9v15h-9zM52,76h9v15h-9z"/>
+    <path android:fillColor="#252A32" android:pathData="M25,73h30a4,4 0,0 1,4 4v13a4,4 0,0 1,-4 4h-30a4,4 0,0 1,-4 -4v-13a4,4 0,0 1,4 -4z"/>
+    <path android:fillColor="#F1F4F7" android:pathData="M31,78h18v2h-18zM31,83h18v2h-18z"/>
+    <!-- SMD capacitor -->
+    <path android:fillColor="#DCE7EF" android:pathData="M68,76h8v15h-8zM96,76h8v15h-8z"/>
+    <path android:fillColor="#D9BD8E" android:pathData="M73,73h27a4,4 0,0 1,4 4v13a4,4 0,0 1,-4 4h-27a4,4 0,0 1,-4 -4v-13a4,4 0,0 1,4 -4z"/>
+    <path android:fillColor="#5A4630" android:pathData="M80,81h14v3h-14z"/>
 </vector>
