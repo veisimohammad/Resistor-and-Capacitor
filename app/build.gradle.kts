@@ -3,6 +3,8 @@ plugins {
   alias(libs.plugins.kotlin.compose)
 }
 
+val releaseStoreFilePath = providers.environmentVariable("RELEASE_STORE_FILE").orNull
+
 android {
   namespace = "com.example"
   compileSdk { version = release(37) { minorApiLevel = 0 } }
@@ -18,6 +20,14 @@ android {
   }
 
   signingConfigs {
+    create("release") {
+      if (!releaseStoreFilePath.isNullOrBlank()) {
+        storeFile = file(releaseStoreFilePath)
+        storePassword = providers.environmentVariable("RELEASE_STORE_PASSWORD").orNull
+        keyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").orNull
+        keyPassword = providers.environmentVariable("RELEASE_KEY_PASSWORD").orNull
+      }
+    }
   }
 
   buildTypes {
@@ -26,7 +36,7 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("debug")
+      signingConfig = if (releaseStoreFilePath.isNullOrBlank()) signingConfigs.getByName("debug") else signingConfigs.getByName("release")
     }
   }
   compileOptions {
