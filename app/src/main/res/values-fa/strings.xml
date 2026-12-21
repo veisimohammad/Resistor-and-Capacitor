@@ -110,7 +110,7 @@
     <string name="calc_cap_energy">انرژی</string>
     <string name="calc_cap_convert">تبدیل واحد</string>
     <string name="calc_cap_design">طراحی RC</string>
-    <string name="input_values_comma">مقادیر با ویرگول جدا شوند (مثلاً 10, 4.7, 2.2)</string>
+    <string name="input_values_comma">مقادیر را با نقطه‌ویرگول جدا کنید (مثلاً 10; 4.7; 2.2)</string>
     <string name="input_voltage">ولتاژ V (ولت)</string>
     <string name="input_current">جریان I (میلی‌آمپر)</string>
     <string name="input_resistance">مقاومت R (اهم)</string>
