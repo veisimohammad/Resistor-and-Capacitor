@@ -33,7 +33,7 @@
 - **EIA-96**: 1% precision 3-character SMD resistor marking standard
 
 ### Store Readiness (Cafe Bazaar / Myket / Google Play)
-- Unique `applicationId`: `com.aistudio.smdtoolkit.vkrpmz`
+- Unique `applicationId`: `com.veisimohammad.smdtoolkit`
 - `versionCode = 1`, `versionName = "1.0.0"`
 - `android:allowBackup="false"`
 - **Permissions**: None (100% offline, privacy-preserving)
