@@ -70,3 +70,46 @@ val EngineeringMonoSmall = TextStyle(
     lineHeight = 18.sp,
     fontFeatureSettings = "tnum"
 )
+
+
+/** Compact technical readout, matching the reference app's metric value typography. */
+val EngineeringMonoMetric = TextStyle(
+    fontFamily = JetBrainsMonoFontFamily,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 13.sp,
+    lineHeight = 18.sp,
+    fontFeatureSettings = "tnum"
+)
+
+/** Technical markings are sized for the physical SMD package preview, not general UI copy. */
+val EngineeringMonoChipLarge = TextStyle(
+    fontFamily = JetBrainsMonoFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 30.sp,
+    lineHeight = 36.sp,
+    fontFeatureSettings = "tnum"
+)
+
+val EngineeringMonoChipCompact = TextStyle(
+    fontFamily = JetBrainsMonoFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 22.sp,
+    lineHeight = 28.sp,
+    fontFeatureSettings = "tnum"
+)
+
+val EngineeringMonoCapacitorLarge = TextStyle(
+    fontFamily = JetBrainsMonoFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 26.sp,
+    lineHeight = 32.sp,
+    fontFeatureSettings = "tnum"
+)
+
+val EngineeringMonoCapacitorCompact = TextStyle(
+    fontFamily = JetBrainsMonoFontFamily,
+    fontWeight = FontWeight.Bold,
+    fontSize = 18.sp,
+    lineHeight = 24.sp,
+    fontFeatureSettings = "tnum"
+)
