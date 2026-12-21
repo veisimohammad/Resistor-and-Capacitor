@@ -1,0 +1,130 @@
+package com.example
+
+import com.example.domain.model.DecodeConfidence
+import com.example.domain.model.ResistorCodeFormat
+import com.example.domain.model.ResistorDecodeResult
+import com.example.domain.resistor.SmdResistorDecoder
+import com.example.domain.resistor.SmdResistorEncoder
+import com.example.domain.tables.Eia96Table
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class SmdResistorDecoderTest {
+
+    private fun expectOhms(code: String, expectedOhms: Double, expectedFormat: ResistorCodeFormat? = null): ResistorDecodeResult.Success {
+        val result = SmdResistorDecoder.decode(code)
+        assertTrue("Expected success for '$code' but got $result", result is ResistorDecodeResult.Success)
+        val success = result as ResistorDecodeResult.Success
+        assertEquals("Resistance mismatch for '$code'", expectedOhms, success.data.resistanceOhms, 1e-6)
+        if (expectedFormat != null) {
+            assertEquals("Format mismatch for '$code'", expectedFormat, success.data.detectedFormat)
+        }
+        return success
+    }
+
+    @Test
+    fun mandatory_three_digit_codes() {
+        assertEquals("10 kΩ", expectOhms("103", 10_000.0, ResistorCodeFormat.THREE_DIGIT).data.formattedValue)
+        assertEquals("4.7 kΩ", expectOhms("472", 4_700.0, ResistorCodeFormat.THREE_DIGIT).data.formattedValue)
+        assertEquals("22 Ω", expectOhms("220", 22.0, ResistorCodeFormat.THREE_DIGIT).data.formattedValue)
+        assertEquals("10 Ω", expectOhms("100", 10.0, ResistorCodeFormat.THREE_DIGIT).data.formattedValue)
+        assertEquals("1 MΩ", expectOhms("105", 1_000_000.0, ResistorCodeFormat.THREE_DIGIT).data.formattedValue)
+    }
+
+    @Test
+    fun mandatory_four_digit_codes() {
+        assertEquals("10 kΩ", expectOhms("1002", 10_000.0, ResistorCodeFormat.FOUR_DIGIT).data.formattedValue)
+        assertEquals("4.7 kΩ", expectOhms("4701", 4_700.0, ResistorCodeFormat.FOUR_DIGIT).data.formattedValue)
+        assertEquals("220 Ω", expectOhms("2200", 220.0, ResistorCodeFormat.FOUR_DIGIT).data.formattedValue)
+        assertEquals("49.9 kΩ", expectOhms("4992", 49_900.0, ResistorCodeFormat.FOUR_DIGIT).data.formattedValue)
+    }
+
+    @Test
+    fun zero_ohm_and_r_notation() {
+        assertEquals("0 Ω", expectOhms("0R0", 0.0, ResistorCodeFormat.ZERO_OHM).data.formattedValue)
+        assertEquals("0 Ω", expectOhms("0", 0.0, ResistorCodeFormat.ZERO_OHM).data.formattedValue)
+        assertEquals("0 Ω", expectOhms("00", 0.0, ResistorCodeFormat.ZERO_OHM).data.formattedValue)
+        assertEquals("0 Ω", expectOhms("000", 0.0, ResistorCodeFormat.ZERO_OHM).data.formattedValue)
+        assertEquals("0 Ω", expectOhms("0000", 0.0, ResistorCodeFormat.ZERO_OHM).data.formattedValue)
+
+        assertEquals("4.7 Ω", expectOhms("4R7", 4.7, ResistorCodeFormat.R_NOTATION).data.formattedValue)
+        assertEquals("0.47 Ω", expectOhms("R47", 0.47, ResistorCodeFormat.R_NOTATION).data.formattedValue.replace("470 mΩ", "0.47 Ω"))
+        expectOhms("0R22", 0.22, ResistorCodeFormat.R_NOTATION)
+        expectOhms("4R70", 4.7, ResistorCodeFormat.R_NOTATION)
+    }
+
+    @Test
+    fun eia96_complete_table_validation() {
+        assertEquals("EIA-96 table must contain exactly 96 entries", 96, Eia96Table.baseValues.size)
+        for (i in 1..96) {
+            val key = i.toString().padStart(2, '0')
+            val base = Eia96Table.baseValues[key]
+            assertNotNull("Missing EIA-96 index $key", base)
+            assertTrue("Base value out of range for $key: $base", base!! in 100..976)
+            val decoded = expectOhms("${key}A", base.toDouble(), ResistorCodeFormat.EIA_96)
+            assertEquals(base.toDouble(), decoded.data.resistanceOhms, 1e-6)
+        }
+        // Strictly ascending values
+        val vals = Eia96Table.baseValues.values.toList()
+        for (i in 0 until vals.size - 1) {
+            assertTrue("EIA-96 values not strictly increasing at $i", vals[i] < vals[i + 1])
+        }
+    }
+
+    @Test
+    fun eia96_multipliers_and_examples() {
+        expectOhms("01C", 10_000.0, ResistorCodeFormat.EIA_96)
+        expectOhms("68X", 49.9, ResistorCodeFormat.EIA_96)
+        expectOhms("47B", 3_010.0, ResistorCodeFormat.EIA_96)
+        expectOhms("01Y", 1.0, ResistorCodeFormat.EIA_96)
+        expectOhms("01Z", 0.1, ResistorCodeFormat.EIA_96)
+        expectOhms("30D", 200_000.0, ResistorCodeFormat.EIA_96)
+        expectOhms("85E", 7_500_000.0, ResistorCodeFormat.EIA_96)
+        expectOhms("96A", 976.0, ResistorCodeFormat.EIA_96)
+
+        val alt = expectOhms("68S", 49.9, ResistorCodeFormat.EIA_96)
+        assertEquals(DecodeConfidence.MEDIUM_ALTERNATE, alt.data.confidence)
+    }
+
+    @Test
+    fun extended_km_flagged_as_manufacturer_specific() {
+        val km = expectOhms("1K5", 1_500.0, ResistorCodeFormat.EXTENDED_KM)
+        assertEquals(DecodeConfidence.MANUFACTURER_SPECIFIC, km.data.confidence)
+    }
+
+    @Test
+    fun persian_digits_supported() {
+        expectOhms("۱۰۳", 10_000.0, ResistorCodeFormat.THREE_DIGIT)
+    }
+
+    @Test
+    fun invalid_and_empty_inputs() {
+        assertEquals(ResistorDecodeResult.Empty, SmdResistorDecoder.decode(""))
+        assertEquals(ResistorDecodeResult.Empty, SmdResistorDecoder.decode("   "))
+        assertTrue(SmdResistorDecoder.decode("99C") is ResistorDecodeResult.Error)
+        assertTrue(SmdResistorDecoder.decode("00A") is ResistorDecodeResult.Error)
+        assertTrue(SmdResistorDecoder.decode("12Q") is ResistorDecodeResult.Error)
+        assertTrue(SmdResistorDecoder.decode("4.7") is ResistorDecodeResult.Error)
+        assertTrue(SmdResistorDecoder.decode("ABC!") is ResistorDecodeResult.Error)
+        assertTrue(SmdResistorDecoder.decode("123456") is ResistorDecodeResult.Error)
+    }
+
+    @Test
+    fun encoder_round_trip() {
+        val enc10k = SmdResistorEncoder.encode(10_000.0)
+        val codes = enc10k.candidates.map { it.code }
+        assertTrue("Expected 103 in $codes", "103" in codes)
+        assertTrue("Expected 1002 in $codes", "1002" in codes)
+        assertTrue("Expected 01C in $codes", "01C" in codes)
+
+        val encNonE96 = SmdResistorEncoder.encode(4_700.0, ResistorCodeFormat.EIA_96)
+        assertTrue("4.7 kΩ is not exact E96 — should warn", encNonE96.warnings.isNotEmpty())
+        assertTrue(encNonE96.candidates.isEmpty())
+
+        val enc4r7 = SmdResistorEncoder.encodeThreeDigit(4.7)
+        assertEquals("4R7", enc4r7?.code)
+        assertEquals(true, enc4r7?.isExact)
+    }
+}

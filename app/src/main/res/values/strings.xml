@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">SMD Toolkit</string>
+    <string name="app_full_title">SMD Components Toolkit</string>
+    <string name="app_subtitle">SMD Resistor &amp; Capacitor Calculator</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_resistor">Resistors</string>
+    <string name="nav_capacitor">Capacitors</string>
+    <string name="nav_learn">Learn</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy">Copy</string>
+    <string name="copied_feedback">Copied to clipboard</string>
+    <string name="action_toggle_lang">فا</string>
+    <string name="action_calculate">Calculate</string>
+    <string name="action_try_in_decoder">Try in decoder</string>
+    <string name="action_close">Close</string>
+
+    <!-- Dashboard -->
+    <string name="hero_badge">100% OFFLINE • IEC / EIA-96</string>
+    <string name="hero_title">Precision SMD Identification</string>
+    <string name="hero_desc">Decode markings, convert units, verify standard E-series, and calculate RC networks at the bench.</string>
+    <string name="module_resistor_title">SMD Resistor</string>
+    <string name="module_resistor_desc">3-digit, 4-digit, EIA-96, R-notation, encoder &amp; calculators</string>
+    <string name="module_capacitor_title">SMD Capacitor</string>
+    <string name="module_capacitor_desc">3-digit pF, manual MLCC entry, dielectrics &amp; RC calculators</string>
+    <string name="quick_tools_title">Quick Bench Tools</string>
+    <string name="tool_ohms_law">Ohm\'s Law</string>
+    <string name="tool_voltage_divider">Voltage Divider</string>
+    <string name="tool_rc_filter">RC Filter</string>
+    <string name="tool_e_series">E-Series Tables</string>
+    <string name="recent_lookups_title">Recent Lookups</string>
+    <string name="recent_lookups_empty">Decoded resistor and capacitor markings will appear here for quick access.</string>
+    <string name="learn_banner_title">Electronics Learning Center</string>
+    <string name="learn_banner_desc">Step-by-step guides, dielectric specs, and common bench mistakes.</string>
+
+    <!-- Resistor Module -->
+    <string name="tab_decode">Decoder</string>
+    <string name="tab_encode">Encoder</string>
+    <string name="tab_calculators">Calculators</string>
+    <string name="tab_tables">E-Series</string>
+    <string name="resistor_code_label">SMD Resistor Marking</string>
+    <string name="resistor_code_hint">e.g. 103, 4701, 01C, 4R7, 000</string>
+    <string name="format_selector_label">Code Format</string>
+    <string name="format_auto">Auto</string>
+    <string name="format_3digit">3-Digit</string>
+    <string name="format_4digit">4-Digit</string>
+    <string name="format_eia96">EIA-96</string>
+    <string name="format_r">R-Code</string>
+    <string name="format_zero">0 Ω</string>
+    <string name="examples_label">Practical Examples</string>
+    <string name="result_full_value">Full Value</string>
+    <string name="result_eng_notation">Engineering Notation</string>
+    <string name="result_method">Decoding Method</string>
+    <string name="result_tolerance">Tolerance Note</string>
+    <string name="result_steps">Step-by-Step Explanation</string>
+    <string name="result_equivalents">Equivalent Codes</string>
+    <string name="result_alternatives">Alternative Notes</string>
+    <string name="encoder_value_label">Resistance Value</string>
+    <string name="encoder_hint">Enter e.g. 4.7, 10, 49.9</string>
+    <string name="nearest_e24">Nearest E24</string>
+    <string name="nearest_e96">Nearest E96</string>
+    <string name="empty_decoder_hint">Enter an SMD marking above or tap a practical example chip.</string>
+    <string name="e_series_search_hint">Target value (Ω) to find nearest standard</string>
+    <string name="e_series_table_title">Normalized Decade Values</string>
+
+    <!-- Capacitor Module -->
+    <string name="tab_specs">Specs &amp; Dielectrics</string>
+    <string name="cap_convention_label">Coding Convention</string>
+    <string name="cap_conv_3digit">3-Digit (pF)</string>
+    <string name="cap_conv_r">R-Decimal (pF)</string>
+    <string name="cap_conv_explicit">Explicit Unit</string>
+    <string name="cap_conv_manual">Unmarked (Manual)</string>
+    <string name="cap_code_label">SMD Capacitor Marking</string>
+    <string name="cap_code_hint">e.g. 104, 103, 105, 472</string>
+    <string name="cap_manual_label">Capacitance Value</string>
+    <string name="cap_manual_hint">e.g. 100, 4.7, 22</string>
+    <string name="cap_unmarked_notice">Most miniature SMD ceramic capacitors (0201–0805) are completely unmarked. Measure with an LCR meter or check the BOM/reel label.</string>
+    <string name="spec_section_title">Component Specifications</string>
+    <string name="spec_voltage">Rated Voltage</string>
+    <string name="spec_tolerance">Tolerance</string>
+    <string name="spec_dielectric">Dielectric</string>
+    <string name="spec_category">Category</string>
+    <string name="spec_unverified_badge">Not inferred</string>
+    <string name="dielectrics_title">Ceramic Dielectric Types</string>
+    <string name="categories_title">SMD Capacitor Categories</string>
+    <string name="tolerance_codes_title">Common Tolerance Letters</string>
+
+    <!-- Confidence Badges -->
+    <string name="conf_high">Standard IEC / EIA</string>
+    <string name="conf_alternate">Alternate Symbol</string>
+    <string name="conf_ambiguous">Ambiguous — Verify</string>
+    <string name="conf_manufacturer">Manufacturer-Specific</string>
+
+    <!-- Calculators -->
+    <string name="calc_formula">Formula</string>
+    <string name="calc_inputs">Inputs</string>
+    <string name="calc_substitution">Substitution Steps</string>
+    <string name="calc_result">Result</string>
+    <string name="calc_res_series">Series</string>
+    <string name="calc_res_parallel">Parallel</string>
+    <string name="calc_res_ohm">Ohm\'s Law</string>
+    <string name="calc_res_divider">Divider</string>
+    <string name="calc_cap_series">Series</string>
+    <string name="calc_cap_parallel">Parallel</string>
+    <string name="calc_cap_tau">RC τ</string>
+    <string name="calc_cap_fc">RC f_c</string>
+    <string name="calc_cap_xc">Reactance</string>
+    <string name="calc_cap_energy">Energy</string>
+    <string name="calc_cap_convert">Converter</string>
+    <string name="calc_cap_design">RC Design</string>
+    <string name="input_values_comma">Values separated by comma (e.g. 10, 4.7, 2.2)</string>
+    <string name="input_voltage">Voltage V (V)</string>
+    <string name="input_current">Current I (mA)</string>
+    <string name="input_resistance">Resistance R (Ω)</string>
+    <string name="input_power">Power P (W)</string>
+    <string name="input_vin">V_in (V)</string>
+    <string name="input_r1">R₁ top (Ω)</string>
+    <string name="input_r2">R₂ bottom (Ω)</string>
+    <string name="input_freq">Frequency f</string>
+    <string name="input_target_fc">Target f_c</string>
+    <string name="ohm_helper">Enter exactly 2 known values; leave the other 2 empty.</string>
+    <string name="design_solve_r">Solve R (from C)</string>
+    <string name="design_solve_c">Solve C (from R)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_palette">Color Scheme</string>
+    <string name="palette_emerald">PCB Emerald</string>
+    <string name="palette_cobalt">Blueprint Cobalt</string>
+    <string name="palette_amber">Bench Amber</string>
+    <string name="palette_dynamic">Dynamic (Android 12+)</string>
+    <string name="settings_about">About &amp; Standards</string>
+    <string name="settings_about_body">Version 1.0.0 • 100% offline. Reference standards: IEC 60062, IEC 60063 (E6–E192), and EIA-96 (1%). Unknown voltage, tolerance, and dielectric values are never guessed.</string>
+    <string name="settings_clear_history">Clear Recent Lookups</string>
+</resources>
