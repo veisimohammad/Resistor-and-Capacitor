@@ -21,6 +21,7 @@ val VazirmatnFontFamily = FontFamily(
 
 val JetBrainsMonoFontFamily = FontFamily(
     Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
+    Font(R.font.jetbrains_mono_bold, FontWeight.SemiBold),
     Font(R.font.jetbrains_mono_bold, FontWeight.Bold)
 )
 
