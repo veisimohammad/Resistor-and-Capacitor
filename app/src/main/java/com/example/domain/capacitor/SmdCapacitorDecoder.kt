@@ -177,7 +177,11 @@ object SmdCapacitorDecoder {
             )
         }
 
-        val mult = 10.0.pow(exp)
+        val mult = when (exp) {
+            8 -> 0.01
+            9 -> 0.1
+            else -> 10.0.pow(exp)
+        }
         val pf = sig * mult
         val multStr = EngineeringFormatter.formatCleanNumber(mult, 0)
 
@@ -187,11 +191,11 @@ object SmdCapacitorDecoder {
                 pf = pf,
                 convention = CapacitorCodeConvention.STANDARD_3_DIGIT_PF,
                 conventionTitle = BilingualText("Standard 3-Digit Code (pF Base)", "کد استاندارد ۳ رقمی (پایه pF)"),
-                method = BilingualText("AB × 10^C pF (EIA / IEC 60062)", "AB × 10^C پیکوفاراد (استاندارد EIA / IEC 60062)"),
+                method = BilingualText("AB × exponent multiplier pF (EIA / IEC 60062)", "AB × ضریب توان پیکوفاراد (استاندارد EIA / IEC 60062)"),
                 confidence = confidence,
                 steps = listOf(
                     BilingualText("First 2 digits (significant figures): $sig", "دو رقم اول (ارقام بامعنا): $sig"),
-                    BilingualText("Third digit (exponent): $exp → ×10^$exp = ×$multStr", "رقم سوم (توان): $exp ← ×10^$exp = ×$multStr"),
+                    BilingualText("Third digit (exponent): $exp → multiplier ×$multStr", "رقم سوم (توان): $exp ← ضریب ×$multStr"),
                     BilingualText("Base calculation (pF): $sig × $multStr = ${EngineeringFormatter.formatSignificant(pf, 6)} pF", "محاسبه پایه (pF): $sig × $multStr = ${EngineeringFormatter.formatSignificant(pf, 6)} pF"),
                     BilingualText("Unit conversion: ${EngineeringFormatter.formatSignificant(pf / 1e3, 6)} nF  =  ${EngineeringFormatter.formatSignificant(pf / 1e6, 6)} µF", "تبدیل واحد: ${EngineeringFormatter.formatSignificant(pf / 1e3, 6)} nF  =  ${EngineeringFormatter.formatSignificant(pf / 1e6, 6)} µF")
                 ),
