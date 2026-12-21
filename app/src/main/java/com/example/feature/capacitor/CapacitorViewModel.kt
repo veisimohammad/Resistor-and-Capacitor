@@ -5,6 +5,7 @@ import com.example.domain.calculator.CapacitorCalculators
 import com.example.domain.capacitor.SmdCapacitorDecoder
 import com.example.domain.format.EngineeringFormatter
 import com.example.domain.model.CalculationState
+import com.example.domain.model.BilingualText
 import com.example.domain.model.CapacitanceUnit
 import com.example.domain.model.CapacitorCodeConvention
 import com.example.domain.model.CapacitorDecodeResult
@@ -196,14 +197,26 @@ class CapacitorViewModel : ViewModel() {
             val voltage = EngineeringFormatter.parseDoubleInput(state.voltageInput)
 
             val result = when (state.calcType) {
-                CapacitorCalcType.SERIES -> CapacitorCalculators.seriesCapacitance(
-                    EngineeringFormatter.parseNumberList(state.listValuesInput),
-                    state.listUnit
-                )
-                CapacitorCalcType.PARALLEL -> CapacitorCalculators.parallelCapacitance(
-                    EngineeringFormatter.parseNumberList(state.listValuesInput),
-                    state.listUnit
-                )
+                CapacitorCalcType.SERIES -> {
+                    val values = EngineeringFormatter.parseNumberList(state.listValuesInput)
+                    when {
+                        state.listValuesInput.isBlank() -> CalculationState.Idle
+                        values.isEmpty() -> CalculationState.Error(
+                            BilingualText("Invalid list: use semicolons between values and a dot or comma for decimals.", "فهرست نامعتبر است: مقادیر را با نقطه‌ویرگول جدا کنید و برای اعشار از نقطه یا ویرگول استفاده کنید.")
+                        )
+                        else -> CapacitorCalculators.seriesCapacitance(values, state.listUnit)
+                    }
+                }
+                CapacitorCalcType.PARALLEL -> {
+                    val values = EngineeringFormatter.parseNumberList(state.listValuesInput)
+                    when {
+                        state.listValuesInput.isBlank() -> CalculationState.Idle
+                        values.isEmpty() -> CalculationState.Error(
+                            BilingualText("Invalid list: use semicolons between values and a dot or comma for decimals.", "فهرست نامعتبر است: مقادیر را با نقطه‌ویرگول جدا کنید و برای اعشار از نقطه یا ویرگول استفاده کنید.")
+                        )
+                        else -> CapacitorCalculators.parallelCapacitance(values, state.listUnit)
+                    }
+                }
                 CapacitorCalcType.RC_TAU -> if (rOhms != null && cFarads != null) {
                     CapacitorCalculators.rcTimeConstant(rOhms, cFarads)
                 } else {
