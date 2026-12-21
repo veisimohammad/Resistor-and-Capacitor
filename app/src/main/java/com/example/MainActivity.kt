@@ -2,6 +2,7 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.Crossfade
@@ -129,6 +130,14 @@ fun SmdToolkitApp(
 
     var currentDestination by rememberSaveable { mutableStateOf(TopDestination.HOME) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
+
+    BackHandler(enabled = showSettings || currentDestination != TopDestination.HOME) {
+        if (showSettings) {
+            showSettings = false
+        } else {
+            currentDestination = TopDestination.HOME
+        }
+    }
 
     val resistorState by resistorViewModel.uiState.collectAsStateWithLifecycle()
     val capacitorState by capacitorViewModel.uiState.collectAsStateWithLifecycle()
