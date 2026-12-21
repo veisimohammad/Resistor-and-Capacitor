@@ -73,14 +73,14 @@ fun SmdResistorPreview(
                 modifier = Modifier
                     .widthIn(max = 320.dp)
                     .fillMaxWidth()
-                    .height(92.dp),
+                    .height(116.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
-                    val bodyW = w * 0.66f
-                    val bodyH = h * 0.48f
+                    val bodyW = w * 0.82f
+                    val bodyH = h * 0.64f
                     val bodyX = (w - bodyW) / 2f
                     val bodyY = (h - bodyH) / 2f - 2.dp.toPx()
                     val capW = bodyW * 0.19f
@@ -230,8 +230,8 @@ fun SmdCapacitorPreview(
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val w = size.width
                     val h = size.height
-                    val bodyW = w * 0.62f
-                    val bodyH = h * 0.44f
+                    val bodyW = w * 0.80f
+                    val bodyH = h * 0.62f
                     val bodyX = (w - bodyW) / 2f
                     val bodyY = (h - bodyH) / 2f - 2.dp.toPx()
                     val capW = bodyW * 0.18f
@@ -313,6 +313,25 @@ fun SmdCapacitorPreview(
                         Offset(bodyX + bodyW - capW, bodyY + bodyH - 4.dp.toPx()),
                         strokeWidth = 1.dp.toPx()
                     )
+                }
+
+                if (marking.isNotBlank()) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        AnimatedContent(
+                            targetState = marking.trim().uppercase(),
+                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            label = "capacitor_code_anim"
+                        ) { code ->
+                            Text(
+                                text = code,
+                                color = Color(0xFF35271D),
+                                style = if (code.length <= 4) EngineeringMonoCapacitorLarge else EngineeringMonoCapacitorCompact,
+                                letterSpacing = if (code.length <= 4) 2.sp else 0.5.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
                 }
             }
 
