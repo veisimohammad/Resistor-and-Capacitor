@@ -95,6 +95,8 @@ class SmdResistorDecoderTest {
 
         val mega = expectOhms("4M7", 4_700_000.0, ResistorCodeFormat.EXTENDED_KM)
         assertEquals("4.7 MΩ", mega.data.formattedValue)
+        assertTrue("5m must not be interpreted as 5 MΩ", SmdResistorDecoder.decode("5m") is ResistorDecodeResult.Error)
+        assertTrue("m22 must not be interpreted as 220 kΩ", SmdResistorDecoder.decode("m22") is ResistorDecodeResult.Error)
     }
 
     @Test
