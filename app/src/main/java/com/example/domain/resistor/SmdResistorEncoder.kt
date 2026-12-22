@@ -265,7 +265,7 @@ object SmdResistorEncoder {
         return if (text.contains('.')) {
             text.replace('.', 'R')
         } else {
-            "${text}R"
+            if (text.length >= 2) "${text}R0" else "${text}R"
         }
     }
 
