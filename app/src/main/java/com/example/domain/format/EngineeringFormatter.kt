@@ -209,7 +209,7 @@ object EngineeringFormatter {
     fun parseNumberList(raw: String): List<Double> {
         val normalized = normalizeDigits(raw).replace('\u066B', '.')
         val tokens = normalized.trim()
-            .split(Regex("[;\\s]+"))
+            .split(Regex("[;؛\\s]+"))
             .filter { it.isNotBlank() }
         if (tokens.isEmpty()) return emptyList()
 
