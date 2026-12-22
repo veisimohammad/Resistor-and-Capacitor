@@ -19,6 +19,7 @@ object SmdCapacitorDecoder {
     private val threeDigitRegex = Regex("^[0-9]{3}$")
     private val rNotationRegex = Regex("^[0-9]*R[0-9]*$")
     private val explicitUnitRegex = Regex("^([0-9]+(?:\\.[0-9]+)?)(PF|NF|UF|µF|MF|F|P|N|U|µ)$")
+    private val engineeringUnitNotationRegex = Regex("^([0-9]+)([UN])([0-9]+)$")
 
     private val unknownVoltage = BilingualText(
         "Unknown — not encoded in capacitance markings (verify datasheet / packaging)",
@@ -256,7 +257,9 @@ object SmdCapacitorDecoder {
 
     private fun decodeExplicitUnit(code: String): CapacitorDecodeResult {
         val normalized = code.replace('µ', 'U')
-        val match = explicitUnitRegex.matchEntire(normalized)
+        val engineeringNotation = engineeringUnitNotationRegex.matchEntire(normalized)
+            ?.let { "${it.groupValues[1]}.${it.groupValues[3]}${it.groupValues[2]}" }
+        val match = explicitUnitRegex.matchEntire(engineeringNotation ?: normalized)
             ?: return CapacitorDecodeResult.Error(
                 inputMarking = code,
                 title = BilingualText("Invalid Unit Marking", "مارکینگ واحد نامعتبر"),
