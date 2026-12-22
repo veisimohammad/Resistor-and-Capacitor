@@ -378,6 +378,17 @@ object SmdResistorDecoder {
             )
         }
 
+        // A two-digit code ending in R is valid EIA-96, but can be confused
+        // with an integer-ohm R-decimal marking (e.g. 10R = 10 Ω).
+        if (letter == 'R') {
+            warnings.add(
+                BilingualText(
+                    "Ambiguous marking: '$code' is decoded as EIA-96 (${EngineeringFormatter.formatResistance(ohms)}). If you mean ${indexStr.toInt()} Ω, enter '${indexStr}R0'.",
+                    "مارکینگ مبهم است: '$code' به‌صورت EIA-96 و برابر با ${EngineeringFormatter.formatResistance(ohms)} تفسیر شده است. اگر منظورتان ${indexStr.toInt()} اهم است، '${indexStr}R0' وارد کنید."
+                )
+            )
+        }
+
         // Flag famous upside-down ambiguity (e.g., 01C upside down? No, 68X vs X89, 18C, 06A vs 90?)
         if (code == "96B" || code == "68X") {
             alternatives.add(
