@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "SMD Toolkit"
+rootProject.name = "AutoWireStore"
 
 include(":app")

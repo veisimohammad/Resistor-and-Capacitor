@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/ic_smd_toolkit_fg_1797872081127"
+        android:drawable="@drawable/ic_autowire_logo_fg_1797941903846"
         android:gravity="center" />
 </layer-list>
