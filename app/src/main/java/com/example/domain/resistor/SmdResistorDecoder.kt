@@ -38,10 +38,20 @@ object SmdResistorDecoder {
         if (casePreserved.isEmpty()) return ResistorDecodeResult.Empty
 
         // Lowercase m is the milli-ohm decimal marker; uppercase M remains mega-ohm.
-        if (casePreserved.matches(Regex("^[0-9]+m[0-9]+$")) &&
-            (forcedFormat == ResistorCodeFormat.AUTO || forcedFormat == ResistorCodeFormat.EXTENDED_KM)
-        ) {
-            return decodeMilliOhmNotation(casePreserved)
+        if (casePreserved.contains('m')) {
+            if (casePreserved.matches(Regex("^[0-9]+m[0-9]+$")) &&
+                (forcedFormat == ResistorCodeFormat.AUTO || forcedFormat == ResistorCodeFormat.EXTENDED_KM)
+            ) {
+                return decodeMilliOhmNotation(casePreserved)
+            }
+            return ResistorDecodeResult.Error(
+                inputCode = casePreserved,
+                title = BilingualText("Invalid milli-ohm notation", "فرمت میلی‌اهم نامعتبر"),
+                message = BilingualText(
+                    "Use lowercase m only between digits, for example 4m7. Uppercase M means mega-ohms.",
+                    "حرف m کوچک فقط باید بین دو رقم باشد؛ مانند 4m7. حرف M بزرگ به معنی مگااهم است."
+                )
+            )
         }
 
         val cleaned = casePreserved.uppercase()
