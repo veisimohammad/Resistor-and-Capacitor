@@ -63,6 +63,12 @@ class SmdCapacitorDecoderTest {
 
         val expU = expectPf("4.7uF", 4_700_000.0, CapacitorCodeConvention.EXPLICIT_UNIT)
         assertEquals("4.7 µF", expU.data.formattedUf)
+
+        val shorthandU = expectPf("4u7", 4_700_000.0, CapacitorCodeConvention.EXPLICIT_UNIT)
+        assertEquals("4.7 µF", shorthandU.data.formattedUf)
+
+        val shorthandN = expectPf("4n7", 4_700.0, CapacitorCodeConvention.EXPLICIT_UNIT)
+        assertEquals("4.7 nF", shorthandN.data.formattedNf)
     }
 
     @Test
