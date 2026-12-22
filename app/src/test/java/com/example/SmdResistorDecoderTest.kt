@@ -89,6 +89,18 @@ class SmdResistorDecoderTest {
     }
 
     @Test
+    fun ambiguous_eia96_r_marking_shows_integer_ohm_alternative() {
+        val ambiguous = expectOhms("10R", 1.24, ResistorCodeFormat.EIA_96)
+        assertTrue(
+            "10R should warn that it may mean 10 ohms and suggest 10R0",
+            ambiguous.data.warnings.any { it.english.contains("10R0") && it.english.contains("10 Ω") }
+        )
+
+        // Explicit four-character R-notation remains unambiguous.
+        expectOhms("10R0", 10.0, ResistorCodeFormat.R_NOTATION)
+    }
+
+    @Test
     fun lowercase_m_is_milli_ohm_and_uppercase_m_is_mega_ohm() {
         val milli = expectOhms("4m7", 0.0047, ResistorCodeFormat.EXTENDED_KM)
         assertEquals("4.7 mΩ", milli.data.formattedValue)
