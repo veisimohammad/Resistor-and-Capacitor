@@ -39,10 +39,12 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +73,7 @@ import com.example.ui.theme.EngineeringMonoLarge
 import com.example.ui.theme.EngineeringMonoMedium
 import com.example.ui.theme.EngineeringMonoSmall
 import com.example.ui.theme.LocalAppLanguage
+import kotlinx.coroutines.delay
 
 @Composable
 fun ResistorScreen(
@@ -132,6 +135,16 @@ private fun ResistorDecoderContent(
     val lang = LocalAppLanguage.current
     val context = LocalContext.current
     val copiedMsg = stringResource(R.string.copied_feedback)
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(state.codeInput, state.decodeResult) {
+        if (state.codeInput.isNotBlank()) {
+            delay(1_000)
+            (state.decodeResult as? ResistorDecodeResult.Success)?.let { success ->
+                onRecordRecent(success.data.inputCode, success.data.formattedValue)
+            }
+        }
+    }
 
     val previewSub = when (val res = state.decodeResult) {
         is ResistorDecodeResult.Success -> "${res.data.formatTitle.get(lang)} • ${res.data.formattedValue}"
@@ -161,6 +174,7 @@ private fun ResistorDecoderContent(
                             (state.decodeResult as? ResistorDecodeResult.Success)?.let { success ->
                                 onRecordRecent(success.data.inputCode, success.data.formattedValue)
                             }
+                            keyboardController?.hide()
                         }
                     ),
                     trailingIcon = {
