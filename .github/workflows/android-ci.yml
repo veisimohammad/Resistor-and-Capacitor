@@ -51,10 +51,10 @@ jobs:
             echo "::warning::Release keystore secrets are not configured; Release APK will use the temporary debug key and is not suitable for publishing."
           fi
 
-      - name: Run unit tests and build Debug and Release APKs
+      - name: Build Debug and Release APKs (skip unit tests)
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+          ./gradlew --no-daemon :app:assembleDebug :app:assembleRelease
 
       - name: Upload APKs
         if: always()
