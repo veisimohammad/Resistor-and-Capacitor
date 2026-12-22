@@ -19,6 +19,7 @@ class EngineeringCalculatorsTest {
     fun number_list_parser_keeps_decimal_commas_and_rejects_invalid_tokens() {
         assertEquals(listOf(4.7), EngineeringFormatter.parseNumberList("4,7"))
         assertEquals(listOf(4.7, 10.5), EngineeringFormatter.parseNumberList("4,7; 10,5"))
+        assertEquals(listOf(10.0, 20.0), EngineeringFormatter.parseNumberList("10؛ 20"))
         assertEquals(listOf(4.7, 10.0), EngineeringFormatter.parseNumberList("۴٫۷ ۱۰"))
         assertTrue(EngineeringFormatter.parseNumberList("10; invalid; 5").isEmpty())
     }
