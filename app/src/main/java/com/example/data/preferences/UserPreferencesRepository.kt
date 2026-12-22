@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.map
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "smd_toolkit_prefs")
 
 data class UserPreferencesState(
-    val language: AppLanguage = AppLanguage.ENGLISH,
+    val language: AppLanguage = AppLanguage.PERSIAN,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val palettePreset: ColorPalettePreset = ColorPalettePreset.PCB_EMERALD,
     val recentLookups: List<RecentLookup> = emptyList()
@@ -33,7 +33,7 @@ class UserPreferencesRepository(private val context: Context) {
 
     val preferencesFlow: Flow<UserPreferencesState> = context.dataStore.data.map { prefs ->
         val language = AppLanguage.entries.firstOrNull { it.code == prefs[Keys.LANGUAGE] }
-            ?: AppLanguage.ENGLISH
+            ?: AppLanguage.PERSIAN
         val themeMode = ThemeMode.entries.firstOrNull { it.name == prefs[Keys.THEME_MODE] }
             ?: ThemeMode.SYSTEM
         val palette = ColorPalettePreset.entries.firstOrNull { it.name == prefs[Keys.PALETTE_PRESET] }
