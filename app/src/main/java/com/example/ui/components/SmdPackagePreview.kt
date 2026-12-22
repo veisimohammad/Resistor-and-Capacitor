@@ -318,7 +318,7 @@ fun SmdCapacitorPreview(
                 if (marking.isNotBlank()) {
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         AnimatedContent(
-                            targetState = marking.trim().uppercase(),
+                            targetState = marking.trim(),
                             transitionSpec = { fadeIn() togetherWith fadeOut() },
                             label = "capacitor_code_anim"
                         ) { code ->
