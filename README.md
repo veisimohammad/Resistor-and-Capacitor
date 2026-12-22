@@ -25,7 +25,7 @@
   - Dielectrics reference (`C0G/NP0`, `X7R`, `X5R`, `Y5V`), categories (MLCC, Tantalum, Aluminum Electrolytic), and tolerance letter guide
   - Engineering calculators with formula & substitution proofs: Series, Parallel, RC Time Constant (`τ`), RC Cutoff Frequency (`f_c`), Capacitive Reactance (`X_C`), Stored Energy & Charge (`E`, `Q`), Unit Converter, RC Filter Design (`solve R or C`)
 - **Electronics Learning Center**: Bilingual step-by-step guides, tap-to-try decoder examples, common bench mistakes, and expandable full EIA-96 lookup table.
-- **UX & Accessibility**: Material 3, instant in-app Persian (RTL) / English (LTR) switching with LTR-isolated numeric readouts, bundled **Vazirmatn**, **Inter**, and **JetBrains Mono** fonts, Light/Dark/System themes, 4 configurable palettes (*PCB Emerald*, *Blueprint Cobalt*, *Bench Amber*, *Dynamic*), adaptive `NavigationBar`/`NavigationRail`, and zero permissions required.
+- **UX & Accessibility**: Material 3, instant in-app Persian (RTL) / English (LTR) switching with LTR-isolated numeric readouts, bundled **Vazirmatn** and **JetBrains Mono** fonts, Light/Dark/System themes, 4 configurable palettes (*PCB Emerald*, *Blueprint Cobalt*, *Bench Amber*, *Dynamic*), adaptive `NavigationBar`/`NavigationRail`, and zero permissions required.
 
 ### Standards & References
 - **IEC 60062**: Marking codes for resistors and capacitors
@@ -37,7 +37,7 @@
 - `versionCode = 1`, `versionName = "1.0.0"`
 - `android:allowBackup="false"`
 - **Permissions**: None (100% offline, privacy-preserving)
-- **Signed Release APK**: Configure your upload keystore (`my-upload-key.jks`) and environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`), then run `./gradlew :app:assembleRelease`.
+- **Signed Release APK**: Configure your upload keystore (`my-upload-key.jks`) and environment variables (`RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`), then run `./gradlew :app:assembleRelease`.
 
 ---
 
@@ -56,7 +56,7 @@
   - **عدم حدس‌زنی مشخصات نامعلوم**: ولتاژ، تلرانس و نوع دی‌الکتریک هرگز بدون مستندات دیتاشیت حدس زده نمی‌شوند
   - ۸ ماشین‌حساب مهندسی همراه با نمایش فرمول و مراحل جایگذاری: سری، موازی، ثابت زمانی `τ`، فرکانس قطع `f_c`، راکتانس `X_C`، انرژی و بار ذخیره‌شده، تبدیل واحد و طراحی فیلتر RC
 - **مرکز آموزش الکترونیک** با مقالات دوزبانه، مثال‌های قابل اجرا در دیکودر و جدول مرجع کامل EIA-96
-- **طراحی و دسترسی‌پذیری**: پشتیبانی کامل از زبان فارسی (RTL) و انگلیسی (LTR) با فونت‌های داخلی **Vazirmatn**، **Inter** و **JetBrains Mono**، ایزوله‌سازی LTR برای اعداد و فرمول‌ها، حالت روشن/تاریک و ۴ پالت رنگی قابل انتخاب
+- **طراحی و دسترسی‌پذیری**: پشتیبانی کامل از زبان فارسی (RTL) و انگلیسی (LTR) با فونت‌های داخلی **Vazirmatn** و **JetBrains Mono**، ایزوله‌سازی LTR برای اعداد و فرمول‌ها، حالت روشن/تاریک و ۴ پالت رنگی قابل انتخاب
 
 ### اجرای تست‌ها و ساخت خروجی
 ```bash
@@ -67,5 +67,5 @@
 ./gradlew :app:assembleDebug
 
 # ساخت APK نسخه انتشار امضاشده (پس از تنظیم کلید امضا)
-KEYSTORE_PATH=/path/to/my-upload-key.jks STORE_PASSWORD=... KEY_PASSWORD=... ./gradlew :app:assembleRelease
+RELEASE_STORE_FILE=/path/to/my-upload-key.jks RELEASE_STORE_PASSWORD=... RELEASE_KEY_ALIAS=... RELEASE_KEY_PASSWORD=... ./gradlew :app:assembleRelease
 ```
