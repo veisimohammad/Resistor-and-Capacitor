@@ -93,7 +93,7 @@ class SmdResistorDecoderTest {
         val ambiguous = expectOhms("10R", 1.24, ResistorCodeFormat.EIA_96)
         assertTrue(
             "10R should warn that it may mean 10 ohms and suggest 10R0",
-            ambiguous.data.warnings.any { it.english.contains("10R0") && it.english.contains("10 Ω") }
+            ambiguous.data.warnings.any { it.en.contains("10R0") && it.en.contains("10 Ω") }
         )
 
         // Explicit four-character R-notation remains unambiguous.
