@@ -155,7 +155,7 @@ class SmdResistorDecoderTest {
         assertEquals("10R0", tenOhms?.code)
         assertTrue(tenOhms?.isExact == true)
         expectOhms("10R0", 10.0)
-        for (ohms in 10.0..99.0 step 1.0) {
+        for (ohms in (10..99).map { it.toDouble() }) {
             val encoded = SmdResistorEncoder.encodeFourDigit(ohms)
             assertNotNull("Expected a 4-digit R-notation candidate for $ohms Ω", encoded)
             assertEquals("Unexpected code for $ohms Ω", "${ohms.toInt()}R0", encoded?.code)
