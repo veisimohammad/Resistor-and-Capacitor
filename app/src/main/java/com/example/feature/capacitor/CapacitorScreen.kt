@@ -39,10 +39,12 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -69,6 +71,7 @@ import com.example.ui.theme.EngineeringMonoLarge
 import com.example.ui.theme.EngineeringMonoMedium
 import com.example.ui.theme.EngineeringMonoSmall
 import com.example.ui.theme.LocalAppLanguage
+import kotlinx.coroutines.delay
 
 @Composable
 fun CapacitorScreen(
@@ -128,6 +131,7 @@ private fun CapacitorDecoderContent(
     val lang = LocalAppLanguage.current
     val context = LocalContext.current
     val copiedMsg = stringResource(R.string.copied_feedback)
+    val keyboardController = LocalSoftwareKeyboardController.current
     val isManual = state.convention == CapacitorCodeConvention.MANUAL_UNMARKED
 
     val previewSub = when (val res = state.decodeResult) {
@@ -140,6 +144,13 @@ private fun CapacitorDecoderContent(
         val success = state.decodeResult as? CapacitorDecodeResult.Success
         if (success != null && success.data.convention != CapacitorCodeConvention.MANUAL_UNMARKED) {
             onRecordRecent(success.data.inputMarking, "${success.data.primaryValue} ${success.data.primaryUnit}")
+        }
+    }
+
+    LaunchedEffect(state.codeInput, state.decodeResult, state.convention) {
+        if (!isManual && state.codeInput.isNotBlank()) {
+            delay(1_000)
+            saveDecodedResult()
         }
     }
 
@@ -227,7 +238,7 @@ private fun CapacitorDecoderContent(
                             autoCorrectEnabled = false,
                             imeAction = ImeAction.Done
                         ),
-                        keyboardActions = KeyboardActions(onDone = { saveDecodedResult() }),
+                        keyboardActions = KeyboardActions(onDone = { saveDecodedResult(); keyboardController?.hide() }),
                         trailingIcon = {
                             if (state.codeInput.isNotEmpty()) {
                                 IconButton(
