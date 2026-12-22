@@ -54,7 +54,7 @@ fun SmdResistorPreview(
     subtitle: String,
     modifier: Modifier = Modifier
 ) {
-    val displayCode = marking.trim().uppercase().ifEmpty { "—" }
+    val displayCode = marking.trim().ifEmpty { "—" }
 
     Surface(
         modifier = modifier.fillMaxWidth(),
