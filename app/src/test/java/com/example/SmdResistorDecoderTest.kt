@@ -123,6 +123,47 @@ class SmdResistorDecoderTest {
     }
 
     @Test
+    fun exact_encoder_candidates_round_trip_through_auto_decoder() {
+        val values = listOf(
+            0.0, 0.1, 0.47, 1.0, 4.7, 9.99,
+            10.0, 12.0, 22.0, 47.0, 68.0, 99.0,
+            100.0, 220.0, 470.0, 1_000.0, 4_700.0,
+            10_000.0, 49_900.0, 1_000_000.0
+        )
+        for (ohms in values) {
+            val encoded = SmdResistorEncoder.encode(ohms)
+            for (candidate in encoded.candidates.filter { it.isExact }) {
+                val decoded = SmdResistorDecoder.decode(candidate.code)
+                assertTrue(
+                    "Exact encoder candidate '${candidate.code}' for $ohms Ω did not decode: $decoded",
+                    decoded is ResistorDecodeResult.Success
+                )
+                val decodedOhms = (decoded as ResistorDecodeResult.Success).data.resistanceOhms
+                assertEquals(
+                    "Round-trip mismatch for '${candidate.code}'",
+                    ohms,
+                    decodedOhms,
+                    maxOf(1e-9, kotlin.math.abs(ohms) * 1e-6)
+                )
+            }
+        }
+    }
+
+    @Test
+    fun four_digit_r_notation_for_integer_values_avoids_eia96_collision() {
+        val tenOhms = SmdResistorEncoder.encodeFourDigit(10.0)
+        assertEquals("10R0", tenOhms?.code)
+        assertTrue(tenOhms?.isExact == true)
+        expectOhms("10R0", 10.0)
+        for (ohms in 10.0..99.0 step 1.0) {
+            val encoded = SmdResistorEncoder.encodeFourDigit(ohms)
+            assertNotNull("Expected a 4-digit R-notation candidate for $ohms Ω", encoded)
+            assertEquals("Unexpected code for $ohms Ω", "${ohms.toInt()}R0", encoded?.code)
+            expectOhms(encoded!!.code, ohms)
+        }
+    }
+
+    @Test
     fun encoder_round_trip() {
         val enc10k = SmdResistorEncoder.encode(10_000.0)
         val codes = enc10k.candidates.map { it.code }
